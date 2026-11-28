@@ -5,14 +5,14 @@
       "label": "analyze",
       "type": "shell",
       "group": "none",
-      "command": ".vscode/roslynator.sh",
+      "command": "roslynator.sh",
       "problemMatcher": []
     },
     {
       "label": "format",
       "type": "shell",
       "group": "none",
-      "command": ".vscode/fmt.sh",
+      "command": "fmt.sh",
       "problemMatcher": []
     },
     {
@@ -22,8 +22,10 @@
         "kind": "build",
         "isDefault": true
       },
-      "command": ".vscode/build.sh",
-      "problemMatcher": ["$msCompile"],
+      "command": "./build.sh",
+      "problemMatcher": [
+        "$msCompile"
+      ],
       "dependsOn": []
     },
     {
@@ -33,8 +35,10 @@
         "kind": "build",
         "isDefault": true
       },
-      "command": ".vscode/build.sh Release",
-      "problemMatcher": ["$msCompile"],
+      "command": "build.sh Release",
+      "problemMatcher": [
+        "$msCompile"
+      ],
       "dependsOn": []
     },
     {
@@ -44,10 +48,13 @@
         "kind": "none",
         "isDefault": true
       },
-      "command": ".vscode/launch.sh",
+      "command": "launch.sh",
       "problemMatcher": [],
       "dependsOrder": "sequence",
-      "dependsOn": ["build mod (Debug)", "set up mod directory"]
+      "dependsOn": [
+        "build mod (Debug)",
+        "set up mod directory"
+      ]
     },
     {
       "label": "run game (Release)",
@@ -56,10 +63,13 @@
         "kind": "none",
         "isDefault": true
       },
-      "command": ".vscode/launch.sh",
+      "command": "launch.sh",
       "problemMatcher": [],
       "dependsOrder": "sequence",
-      "dependsOn": ["build mod (Release)", "set up mod directory"]
+      "dependsOn": [
+        "build mod (Release)",
+        "set up mod directory"
+      ]
     },
     {
       "label": "run game (Debug + quicktest)",
@@ -68,10 +78,13 @@
         "kind": "none",
         "isDefault": true
       },
-      "command": ".vscode/launch.sh -quicktest",
+      "command": "./launch.sh -quicktest",
       "problemMatcher": [],
       "dependsOrder": "sequence",
-      "dependsOn": ["build mod (Debug)", "set up mod directory"]
+      "dependsOn": [
+        "build mod (Debug)",
+        "set up mod directory"
+      ]
     },
     {
       "label": "set up mod directory",
@@ -79,7 +92,7 @@
       "group": {
         "kind": "none"
       },
-      "command": ".vscode/setup.sh",
+      "command": "./setup.sh",
       "problemMatcher": []
     }
   ]

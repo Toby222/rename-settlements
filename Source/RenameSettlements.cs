@@ -23,6 +23,8 @@ public class RenameSettlements : Mod
         const string GAME_VERSION = "v1.5";
 #elif v1_6
         const string GAME_VERSION = "v1.6";
+#elif v1_7
+        const string GAME_VERSION = "v1.7";
 #else
 #error No version defined
         const string GAME_VERSION = "UNDEFINED";
@@ -33,19 +35,27 @@ public class RenameSettlements : Mod
 #else
         const string BUILD = "Release";
 #endif
-        Log(
-            $"Running Version {Assembly.GetAssembly(typeof(RenameSettlements)).GetName().Version} {BUILD} compiled for RimWorld version {GAME_VERSION}"
-        );
+        Assembly? assembly = Assembly.GetAssembly(typeof(RenameSettlements));
+        if (assembly is null)
+        {
+            Error("Failed to find assembly for patching, this mod will not work!");
+        }
+        else
+        {
+            Log(
+                $"Running Version {assembly.GetName().Version} {BUILD} compiled for RimWorld version {GAME_VERSION}"
+            );
 
-        Harmony harmony = new("dev.tobot.rename-settlements");
-        harmony.PatchAll();
+            Harmony harmony = new("dev.tobot.rename-settlements");
+            harmony.PatchAll(assembly);
 
-        DebugLog("PatchAll ran successfully");
+            DebugLog("PatchAll ran successfully");
 
-        Settings = GetSettings<RenameSettlementsSettings>();
-        // In case some of the values were null (e.g. added between versions), write with default values.
-        // Also prevents repeat errors for namespace change of Settings class
-        WriteSettings();
+            Settings = GetSettings<RenameSettlementsSettings>();
+            // In case some of the values were null (e.g. added between versions), write with default values.
+            // Also prevents repeat errors for namespace change of Settings class
+            WriteSettings();
+        }
     }
 
 #nullable disable // Set in constructor on game startup; Do not use it before startup is finished!

@@ -9,12 +9,14 @@ namespace RenameSettlements.Settings;
 
 public class RenameSettlementsSettings : ModSettings
 {
-    private static RenameSettlementsSettings DefaultValues() => new();
-
     public RenameSettlementsSettings() => Reset();
 
     #region Scribe Helpers
+
+    private static RenameSettlementsSettings DefaultValues() => new();
+
     private void LookStruct<T>(Expression<Func<T>> expression)
+        where T : struct
     {
         if (
             expression.Body
@@ -25,17 +27,18 @@ public class RenameSettlementsSettings : ModSettings
         )
         {
             throw new ArgumentException(
-                "Invalid expression passed to LookField",
+                "Invalid expression passed to LookStruct",
                 nameof(expression)
             );
         }
 
-        FieldInfo fieldInfo = typeof(RenameSettlementsSettings).GetField(memberName);
+        FieldInfo? fieldInfo = typeof(RenameSettlementsSettings).GetField(memberName) ?? throw new ArgumentException($"Failed to get field {memberName} of {nameof(RenameSettlementsSettings)}");
         T? value = fieldInfo.GetValue(this).ChangeType<T>();
         T defaultValue = fieldInfo.GetValue(DefaultValues()).ChangeType<T>();
         Scribe_Values.Look(ref value, memberName, defaultValue);
         fieldInfo.SetValue(this, value);
     }
+
     #endregion
 
     public bool DebugLog;

@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup Condition="'$(GAME_VERSION)'==''">
+    <GAME_VERSION>v1.7</GAME_VERSION>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GAME_VERSION)'=='v1.5'">
+    <DefineConstants>v1_5</DefineConstants>
+    <OutputPath>../1.5/Assemblies</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GAME_VERSION)'=='v1.6'">
+    <DefineConstants>v1_6</DefineConstants>
+    <OutputPath>./1.6/Assemblies</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GAME_VERSION)'=='v1.7'">
+    <DefineConstants>v1_7</DefineConstants>
+    <OutputPath>./1.7/Assemblies</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(GAME_VERSION)'=='v1.5'">net481</TargetFramework>
+    <TargetFramework Condition="'$(GAME_VERSION)'=='v1.6'">net481</TargetFramework>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- Modify [RootNamespace], [AssemblyName], [OutputPath], [VersionPrefix] -->
+    <RootNamespace>RenameSettlements</RootNamespace>
+    <AssemblyName>RenameSettlements</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <VersionPrefix>3.0.0.0</VersionPrefix>
+    <!-- do not generate pdb file -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Nullable>enable</Nullable>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <!-- Contents of About.xml
+         See https://rimworldwiki.com/wiki/Modding_Tutorials/About.xml -->
+    <ModMetaData>
+      <packageId>dev.tobot.renamesettlements</packageId>
+      <name>Rename Settlements</name>
+      <authors>
+          <li>Toby</li>
+      </authors>
+      <description>Adds the ability to rename settlements from the world map.</description>
+      <supportedVersions>
+        <li>1.5</li>
+        <li>1.6</li>
+        <li>1.7</li>
+      </supportedVersions>
+      <modVersion IgnoreIfNoMatchingField="True">
+        <!-- Gets automatically populated with VersionPrefix (see above) -->
+      </modVersion>
+      <url>https://github.com/Toby222/rename-settlements/</url>
+      <modDependencies>
+        <li>
+          <packageId>brrainz.harmony</packageId>
+          <displayName>Harmony</displayName>
+          <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+          <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+        </li>
+      </modDependencies>
+      <modDependenciesByVersion />
+      <loadAfter>
+        <li>brrainz.harmony</li>
+      </loadAfter>
+      <loadAfterByVersion />
+      <forceLoadAfter />
+      <loadBefore />
+      <loadBeforeByVersion />
+      <forceLoadBefore />
+      <incompatibleWith />
+      <incompatibleWithByVersion />
+    </ModMetaData>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GAME_VERSION)'=='v1.5'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.5.4409" />
+    <PackageReference Include="Lib.Harmony" IncludeAssets="compile" Version="3.0.0-rc.8" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GAME_VERSION)'=='v1.6'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871 " />
+    <PackageReference Include="Lib.Harmony" IncludeAssets="compile" Version="3.0.0-rc.8" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GAME_VERSION)'=='v1.7'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5021-unstable" />
+    <PackageReference Include="Lib.Harmony" IncludeAssets="compile" Version="3.0.0-rc.8" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Mod -->
+    <PackageReference Include="roslynator.analyzers" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all" Version="5.0.1" />
+    <PackageReference Include="roslynator.formatting.analyzers" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all" Version="5.0.1" />
+  </ItemGroup>
+</Project>
